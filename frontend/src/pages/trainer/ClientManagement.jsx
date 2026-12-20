@@ -13,6 +13,7 @@ import { MiniSparkline } from '../../components/charts/MiniSparkline';
 import { InviteModal } from '../../components/clients/InviteModal';
 import { trainerApi } from '../../api/trainerApi';
 import { useTheme } from '../../context/ThemeContext';
+import { resolveAssetUrl } from '../../utils/formatters';
 import {
   Users,
   Search,
@@ -78,7 +79,7 @@ export function ClientManagement() {
           <div className="relative shrink-0">
             <img
               src={
-                client.avatarUrl ||
+                resolveAssetUrl(client.avatarUrl) ||
                 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120'
               }
               alt={client.fullName}
@@ -168,7 +169,7 @@ export function ClientManagement() {
           <div className="flex items-center gap-3 min-w-0">
             <img
               src={
-                client.avatarUrl ||
+                resolveAssetUrl(client.avatarUrl) ||
                 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120'
               }
               alt={client.fullName}
@@ -325,7 +326,7 @@ export function ClientManagement() {
                   <div className="flex items-center gap-3.5 min-w-0">
                     <img
                       src={
-                        client.avatarUrl ||
+                        resolveAssetUrl(client.avatarUrl) ||
                         'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120'
                       }
                       alt={client.fullName}

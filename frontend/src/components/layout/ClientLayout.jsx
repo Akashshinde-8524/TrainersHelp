@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { clientApi } from '../../api/clientApi';
+import { resolveAssetUrl } from '../../utils/formatters';
 import { Dropdown } from '../common/Dropdown';
 import { ThemeToggle } from '../common/ThemeToggle';
 import {
@@ -82,7 +83,7 @@ export function ClientLayout() {
   };
 
   const avatarSrc =
-    user?.avatarUrl ||
+    resolveAssetUrl(user?.avatarUrl) ||
     'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100';
 
   return (

@@ -3,7 +3,7 @@ import { Modal } from '../common/Modal';
 import { Badge } from '../common/Badge';
 import { Button } from '../common/Button';
 import { Tabs } from '../common/Tabs';
-import { formatCurrencyINR } from '../../utils/formatters';
+import { formatCurrencyINR, resolveAssetUrl } from '../../utils/formatters';
 import {
   Star,
   Award,
@@ -139,7 +139,7 @@ export function TrainerDetailModal({ isOpen, onClose, trainer }) {
           <div className="relative shrink-0">
             <img
               src={
-                trainer.avatarUrl ||
+                resolveAssetUrl(trainer.avatarUrl) ||
                 'https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=300'
               }
               alt={trainer.fullName}
@@ -263,13 +263,13 @@ export function TrainerDetailModal({ isOpen, onClose, trainer }) {
 
                   <div className="grid grid-cols-2 gap-3">
                     <div className="relative overflow-hidden rounded-xl border border-dark-border">
-                      <img src={t.beforeImageUrl} alt="Before" className="w-full h-40 object-cover" />
+                      <img src={resolveAssetUrl(t.beforeImageUrl)} alt="Before" className="w-full h-40 object-cover" />
                       <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-bold text-dark-text">
                         Before
                       </span>
                     </div>
                     <div className="relative overflow-hidden rounded-xl border border-lime/45">
-                      <img src={t.afterImageUrl} alt="After" className="w-full h-40 object-cover" />
+                      <img src={resolveAssetUrl(t.afterImageUrl)} alt="After" className="w-full h-40 object-cover" />
                       <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-lime text-[10px] font-bold text-lime-fg">
                         After
                       </span>

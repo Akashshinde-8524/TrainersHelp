@@ -3,6 +3,7 @@ import { Modal } from '../common/Modal';
 import { Badge } from '../common/Badge';
 import { Button } from '../common/Button';
 import { Clock, Check, Utensils, ChefHat, Plus } from 'lucide-react';
+import { resolveAssetUrl } from '../../utils/formatters';
 
 export function RecipeDetailModal({ recipe, isOpen, onClose, onLogRecipe }) {
   const [checkedIngredients, setCheckedIngredients] = useState({});
@@ -33,7 +34,7 @@ export function RecipeDetailModal({ recipe, isOpen, onClose, onLogRecipe }) {
       <div className="space-y-5">
         <div className="relative h-56 md:h-64 w-full rounded-xl overflow-hidden border border-dark-border bg-dark-elevated">
           <img
-            src={recipe.imageUrl || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700'}
+            src={resolveAssetUrl(recipe.imageUrl) || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700'}
             alt={recipe.title}
             className="w-full h-full object-cover"
           />

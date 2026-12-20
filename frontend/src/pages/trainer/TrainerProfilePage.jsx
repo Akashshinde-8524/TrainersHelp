@@ -12,7 +12,7 @@ import { TransformationModal } from '../../components/profile/TransformationModa
 import { trainerApi } from '../../api/trainerApi';
 import { authApi } from '../../api/authApi';
 import { useAuth } from '../../context/AuthContext';
-import { formatCurrencyINR } from '../../utils/formatters';
+import { formatCurrencyINR, resolveAssetUrl } from '../../utils/formatters';
 import {
   User,
   Award,
@@ -129,7 +129,7 @@ export function TrainerProfilePage() {
       if (profileRes.success && profileRes.data) {
         const p = profileRes.data;
         setFullName(p.fullName || '');
-        setAvatarUrl(p.avatarUrl || '');
+        setAvatarUrl(p.resolveAssetUrl(avatarUrl) || '');
         setBio(p.bio || '');
         setEducation(p.education || '');
         setExperienceYears(p.experienceYears != null ? p.experienceYears : 5);
@@ -472,7 +472,7 @@ export function TrainerProfilePage() {
                       <div className="flex items-center gap-2.5 shrink-0">
                         <div className="relative">
                           <img
-                            src={t.beforeImageUrl}
+                            src={resolveAssetUrl(t.beforeImageUrl)}
                             alt="Before"
                             className="w-16 h-20 rounded-xl object-cover border border-dark-border"
                           />
@@ -483,7 +483,7 @@ export function TrainerProfilePage() {
                         <ArrowRight className="w-4 h-4 text-lime shrink-0" />
                         <div className="relative">
                           <img
-                            src={t.afterImageUrl}
+                            src={resolveAssetUrl(t.afterImageUrl)}
                             alt="After"
                             className="w-16 h-20 rounded-xl object-cover border border-lime/45"
                           />
@@ -559,7 +559,7 @@ export function TrainerProfilePage() {
             <div className="flex flex-col items-center text-center">
               <img
                 src={
-                  avatarUrl ||
+                  resolveAssetUrl(avatarUrl) ||
                   'https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=300'
                 }
                 alt={fullName}
@@ -659,9 +659,9 @@ export function TrainerProfilePage() {
                       <Badge variant="lime" size="sm">{t.duration}</Badge>
                     </div>
                     <div className="grid grid-cols-2 gap-2">
-                      <img src={t.beforeImageUrl} alt="Before" className="w-full h-24 rounded-lg object-cover" />
+                      <img src={resolveAssetUrl(t.beforeImageUrl)} alt="Before" className="w-full h-24 rounded-lg object-cover" />
                       <img
-                        src={t.afterImageUrl}
+                        src={resolveAssetUrl(t.afterImageUrl)}
                         alt="After"
                         className="w-full h-24 rounded-lg object-cover border border-lime/40"
                       />

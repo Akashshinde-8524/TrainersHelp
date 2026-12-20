@@ -6,6 +6,7 @@ import { Input } from '../../components/common/Input';
 import { Button } from '../../components/common/Button';
 import { AlertBanner } from '../../components/common/AlertBanner';
 import { authApi } from '../../api/authApi';
+import { resolveAssetUrl } from '../../utils/formatters';
 import {
   User,
   Mail,
@@ -189,7 +190,7 @@ export function RegisterPage({ portal = 'TRAINER' }) {
       {isClientPortal && inviteState === 'valid' && inviteInfo && (
         <div className="mb-4 p-3 rounded-xl bg-lime-dim border border-lime/35 flex items-center gap-3">
           <img
-            src={inviteInfo.trainerAvatar || 'https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=100'}
+            src={resolveAssetUrl(inviteInfo.trainerAvatar) || 'https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=100'}
             alt="Trainer"
             className="w-9 h-9 rounded-full object-cover border border-lime/40 shrink-0"
           />

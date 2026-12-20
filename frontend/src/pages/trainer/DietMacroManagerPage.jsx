@@ -12,6 +12,7 @@ import { EmptyState } from '../../components/common/EmptyState';
 import { trainerApi } from '../../api/trainerApi';
 import { nutritionApi } from '../../api/nutritionApi';
 import { exportDietPlanToPdf } from '../../utils/DietPlanPdfExporter';
+import { resolveAssetUrl } from '../../utils/formatters';
 import {
   UtensilsCrossed,
   Plus,
@@ -416,7 +417,7 @@ export function DietMacroManagerPage() {
                 >
                   <img
                     src={
-                      client.avatarUrl ||
+                      resolveAssetUrl(client.avatarUrl) ||
                       'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100'
                     }
                     alt={client.fullName || client.name}

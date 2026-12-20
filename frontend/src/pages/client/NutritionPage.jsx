@@ -15,7 +15,7 @@ import { RecipeDetailModal } from '../../components/nutrition/RecipeDetailModal'
 import { AddMealModal } from '../../components/nutrition/AddMealModal';
 import { nutritionApi } from '../../api/nutritionApi';
 import { exportDietPlanToPdf } from '../../utils/DietPlanPdfExporter';
-import { formatDate, formatTime } from '../../utils/formatters';
+import { formatDate, formatTime, resolveAssetUrl } from '../../utils/formatters';
 import {
   UtensilsCrossed,
   Search,
@@ -407,7 +407,7 @@ export function NutritionPage() {
                   <div className="flex items-start gap-3.5">
                     <img
                       src={
-                        meal.imageUrl ||
+                        resolveAssetUrl(meal.imageUrl) ||
                         'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=160'
                       }
                       alt={meal.name}

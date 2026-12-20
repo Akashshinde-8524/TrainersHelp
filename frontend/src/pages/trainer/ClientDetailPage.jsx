@@ -16,7 +16,7 @@ import { EditNutritionModal } from '../../components/nutrition/EditNutritionModa
 import { trainerApi } from '../../api/trainerApi';
 import { taskApi } from '../../api/taskApi';
 import { nutritionApi } from '../../api/nutritionApi';
-import { formatDate, formatTime } from '../../utils/formatters';
+import { formatDate, formatTime, resolveAssetUrl } from '../../utils/formatters';
 import {
   CheckCircle2,
   Circle,
@@ -192,7 +192,7 @@ export function ClientDetailPage() {
       <Card className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="flex items-center gap-4">
           <img
-            src={client.avatarUrl || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=160'}
+            src={resolveAssetUrl(client.avatarUrl) || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=160'}
             alt={client.fullName}
             className="w-16 h-16 rounded-2xl object-cover border border-dark-border shrink-0"
           />
@@ -499,7 +499,7 @@ export function ClientDetailPage() {
                   <div className="flex items-start gap-3">
                     <img
                       src={
-                        meal.imageUrl ||
+                        resolveAssetUrl(meal.imageUrl) ||
                         'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=120'
                       }
                       alt={meal.name}

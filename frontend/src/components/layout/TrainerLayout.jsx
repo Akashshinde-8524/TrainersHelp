@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { trainerApi } from '../../api/trainerApi';
+import { resolveAssetUrl } from '../../utils/formatters';
 import { Dropdown } from '../common/Dropdown';
 import { ThemeToggle } from '../common/ThemeToggle';
 import {
@@ -73,7 +74,7 @@ export function TrainerLayout() {
   };
 
   const avatarSrc =
-    user?.avatarUrl ||
+    resolveAssetUrl(user?.avatarUrl) ||
     'https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=100';
 
   return (

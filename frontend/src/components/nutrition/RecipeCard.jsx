@@ -2,6 +2,7 @@ import React from 'react';
 import { Card } from '../common/Card';
 import { Badge } from '../common/Badge';
 import { Clock, Flame } from 'lucide-react';
+import { resolveAssetUrl } from '../../utils/formatters';
 
 export function RecipeCard({ recipe, onClick }) {
   return (
@@ -13,7 +14,7 @@ export function RecipeCard({ recipe, onClick }) {
       <div>
         <div className="relative h-44 w-full overflow-hidden bg-dark-elevated">
           <img
-            src={recipe.imageUrl || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500'}
+            src={resolveAssetUrl(recipe.imageUrl) || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500'}
             alt={recipe.title}
             className="w-full h-full object-cover group-hover:scale-105 group-active:scale-105 transition-transform duration-300"
           />

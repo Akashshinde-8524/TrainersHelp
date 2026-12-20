@@ -8,7 +8,7 @@ import { EmptyState } from '../../components/common/EmptyState';
 import { AlertBanner } from '../../components/common/AlertBanner';
 import { TrainerDetailModal } from '../../components/trainers/TrainerDetailModal';
 import { clientApi } from '../../api/clientApi';
-import { formatCurrencyINR } from '../../utils/formatters';
+import { formatCurrencyINR, resolveAssetUrl } from '../../utils/formatters';
 import {
   Search,
   Star,
@@ -190,7 +190,7 @@ export function FindTrainersPage() {
                     <div className="relative shrink-0">
                       <img
                         src={
-                          trainer.avatarUrl ||
+                          resolveAssetUrl(trainer.avatarUrl) ||
                           'https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=200'
                         }
                         alt={trainer.fullName}

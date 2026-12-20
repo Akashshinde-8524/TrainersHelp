@@ -9,6 +9,7 @@ import { ImageUploader } from '../../components/common/ImageUploader';
 import { clientApi } from '../../api/clientApi';
 import { authApi } from '../../api/authApi';
 import { useAuth } from '../../context/AuthContext';
+import { resolveAssetUrl } from '../../utils/formatters';
 import {
   User,
   Phone,
@@ -204,7 +205,7 @@ export function ClientProfilePage() {
               <div className="flex flex-col items-center text-center">
                 <img
                   src={
-                    coach.avatar ||
+                    resolveAssetUrl(coach.avatar) ||
                     'https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=200'
                   }
                   alt={coach.name}

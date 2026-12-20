@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { Camera, UploadCloud, Loader2, Link as LinkIcon, Trash2 } from 'lucide-react';
 import { uploadApi } from '../../api/uploadApi';
+import { resolveAssetUrl } from '../../utils/formatters';
 
 export function ImageUploader({
   value,
@@ -113,7 +114,7 @@ export function ImageUploader({
         >
           {value ? (
             <img
-              src={value}
+              src={resolveAssetUrl(value)}
               alt="Preview"
               className={`w-full h-full object-cover transition-transform group-hover:scale-105 ${shapeClasses}`}
             />
